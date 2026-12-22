@@ -169,18 +169,21 @@
 <p>版本特性：  </p>
 <ol>
 <li>去掉了原版Shizuku Edition只加载Shizuku开头的主题的特性，现在可以加载任意主题</li>
-<li>主题包文件<code>theme.ini</code>下[Info]可以指定Category，同Category的主题将会被折叠到同一个菜单，防止主题选单过长</li>
+<li>主题包文件<code>theme.ini</code>下<code>[Info]</code>可以指定Category，同Category的主题将会被折叠到同一个菜单，防止主题选单过长</li>
 <li>去掉了原版只有选择日语才会播放角色语音而不是八音盒音效的特性，现在系统语音可以自主开关</li>
-<li>支持主题自定义添加语音包，在theme.ini下[Info]指定Voice即可，然后把对应的DLL文件放入CdiResource\voice文件夹即可</li>
+<li>支持主题自定义添加语音包，在<code>theme.ini</code>下<code>[Info]</code>指定Voice即可，然后把对应的DLL文件放入<code>CdiResource\voice</code>文件夹即可</li>
 <li>附带了MSI的看板娘和CDI联动的4k壁纸合集（其实官网可以一个个下载但是我心善所以帮你整合了）</li>
 </ol>
 <p>可以用下面的链接下载编译版本和源代码<br>（因为我觉得这不是hiyohiyo开发这些特定版本的本意（不然也不会写这种代码对吧）所以不敢交pr(￣ ‘i ￣;)）</p>
-<p>下载版：<a target="_blank" rel="noopener" href="https://pan.moe/s/O4arCZ">https://pan.moe/s/O4arCZ</a><br>源代码：<a target="_blank" rel="noopener" href="https://pan.moe/s/ZOd5fG">https://pan.moe/s/ZOd5fG</a></p>
-<p>编译方法：和原版一样，用VS打开sln文件生成就可以，注意选Shizuku Edition（基于这个魔改的）<br>当然如果你和我一样不想吃VS这坨大的，也可以下Build Tools然后在Powershell跑<code>msbuild DiskInfo.sln /p:Configuration=ReleaseShizuku /p:Platform=x64</code>，也是可以的<br>（话说这个萌盘真好用23333333）<br>至于我的改法，比较狂野，我往主<code>Dlg.cpp</code>和<code>Dlg.h</code>里面拉了好几个新的函数，然后改了<code>OnCommand</code>里面的一些入口的执行，细节你扔给AI就知道了</p>
-<p>另外这玩意也支持你添加自定义主题：  </p>
+<p>下载版：<a target="_blank" rel="noopener" href="https://pan.moe/s/7Z7aS5">https://pan.moe/s/7Z7aS5</a><br>源代码：<a target="_blank" rel="noopener" href="https://pan.moe/s/37j0fm">https://pan.moe/s/37j0fm</a>  </p>
+<p>（话说这个萌盘真好用23333333）<br>编译方法：和原版一样，用VS打开sln文件生成就可以，注意选Shizuku Edition（基于这个魔改的）<br>当然如果你和我一样不想吃VS这坨大的，也可以下Build Tools然后在Powershell跑<code>msbuild DiskInfo.sln /p:Configuration=ReleaseShizuku /p:Platform=x64</code>，也是可以的<br>注意打出来只有exe，那个<code>CdiResource</code>还是要你自己配的<br>打其他平台就改Platform，比如x86就是Win32，ARM64就是ARM64，以此类推<br>注意ARM64用的是v143的工具集因为我下的是这个，你用不了就到.vcxproj文件里面去改<br>下载包里已经附带了x86, x64, ARM64版，因为我很好<br>至于我的改法，比较狂野，我往主<code>Dlg.cpp</code>和<code>Dlg.h</code>里面拉了好几个新的函数，然后改了<code>OnCommand</code>里面的一些入口的执行，细节你扔给AI就知道了</p>
+<p>另外这玩意也支持你添加自定义主题放到theme文件夹里面：  </p>
 <ul>
 <li>图片就不说了，自己对着已经有的做就可以了</li>
 <li>在<code>theme.ini</code>里面可以指定Category和Voice来设置语音包，不设置的话选项会回退到默认的ShizukuVoice，类别不设置的话则会和有类别的并列在一起，但最好为了方便整理还是设置一下吧</li>
+<li>语音包记得把对应的DLL放到<code>CdiResource\voice</code>底下，这个DLL本质是一个打包的opus格式音频，如果你不会做就丢给AI</li>
+<li>可以设置<code>Voice=None</code>来禁用语音包</li>
+<li>可以用ParentTheme指定上级主题（实际上一些官方主题也是这么做的），没有的文件可以去那里面找来补全，如果再找不到就会回退默认的Shizuku</li>
 <li>背景图最好用Background-300.png做文件名，如果你前面加前缀可能会有bug…吧，我也不知道</li>
 </ul>
 <p>总之就是这样，有什么想法欢迎在评论区交流或者联系我。</p>
