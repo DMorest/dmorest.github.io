@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
   
 
-  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/main.css?v=20261229-uptime-crt-v3">
 <meta name="generator" content="Hexo 8.1.2"></head>
 
 
@@ -153,8 +153,16 @@
       
       <section class="phi-about-uptime" aria-label="Stable uptime">
         <div class="phi-visitor-counter__label">STABLE UPTIME // 已稳定运行</div>
-        <div class="phi-about-uptime__display">
+        <div class="phi-about-uptime__display" role="timer" aria-live="off">
+          <div class="phi-about-uptime__screen-top" aria-hidden="true">
+            <span>PHANTASiA // SYSTEM CLOCK</span>
+            <span class="phi-about-uptime__clock-state"><i></i> LIVE READOUT</span>
+          </div>
           <strong class="phi-about-uptime__value" data-phi-uptime data-since="1728336120000" data-text="—">—</strong>
+          <div class="phi-about-uptime__screen-bottom" aria-hidden="true">
+            <span>ELAPSED OPERATION TIME</span>
+            <span>SYS / 01</span>
+          </div>
         </div>
       </section>
       
@@ -239,6 +247,6 @@
       }
     })();
   </script>
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261229-uptime-crt-v3"></script>
 </body>
 </html>

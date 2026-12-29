@@ -3328,124 +3328,33 @@ body.is-post-page .phi-main { position: relative; z-index: 2; }
   font: 8px/1 var(--phi-mono);
   letter-spacing: .1em;
 }
-/* About / STABLE UPTIME — match the TOTAL ACCESS counter heading. */
 .phi-about-uptime {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 17px;
+  gap: 9px;
   width: 100%;
   box-sizing: border-box;
-  margin: 12px auto 0;
-  padding: 18px 12px 24px;
-  border-top: 1px solid rgba(57,185,232,.16);
+  margin: 14px auto 0;
+  padding: 10px 12px 2px;
   text-align: center;
-  overflow: hidden;
 }
-.phi-about-uptime .phi-visitor-counter__label {
+.phi-about-uptime__label {
   display: block;
   color: rgba(126,166,178,.72);
   font: 600 9px/1.5 var(--phi-mono);
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-.phi-about-uptime__display {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  padding: 9px 18px 11px;
-  border: 1px solid rgba(57,185,232,.20);
-  background:
-    repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0, rgba(255,255,255,.025) 1px, transparent 1px, transparent 4px),
-    linear-gradient(180deg, rgba(10,24,29,.88), rgba(3,8,10,.96));
-  box-shadow: inset 0 0 22px rgba(28,139,176,.07), 0 0 18px rgba(20,139,180,.045);
-}
-.phi-about-uptime__display::before,
-.phi-about-uptime__display::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.phi-about-uptime__display::before {
-  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,.19) 3px 4px);
-  opacity: .5;
-}
-.phi-about-uptime__display::after {
-  inset: -1px;
-  border: 1px solid rgba(73,203,238,.12);
-  opacity: .7;
-  animation: phi-uptime-frame-flicker 5.5s steps(1,end) infinite;
-}
 .phi-about-uptime__value {
-  position: relative;
   display: block;
-  color: #c9f5ff;
+  color: #e2ebed;
   white-space: nowrap;
   overflow-wrap: normal !important;
-  font: 500 clamp(17px, 2.2vw, 25px)/1.25 Consolas, "Courier New", var(--phi-mono) !important;
-  letter-spacing: .075em;
+  font: 500 13px/1.2 var(--phi-mono) !important;
+  letter-spacing: .035em;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 5px rgba(83,218,255,.62), 0 0 15px rgba(42,169,216,.25);
-  animation: phi-uptime-text-flicker 7s linear infinite;
-}
-.phi-about-uptime__value::before,
-.phi-about-uptime__value::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-}
-.phi-about-uptime__value::before {
-  color: #ff6b8a;
-  text-shadow: 2px 0 rgba(255,70,110,.7);
-  animation: phi-uptime-glitch-a 6.8s steps(1,end) infinite;
-}
-.phi-about-uptime__value::after {
-  color: #54eaff;
-  text-shadow: -2px 0 rgba(50,220,255,.75);
-  animation: phi-uptime-glitch-b 6.8s steps(1,end) infinite;
-}
-@keyframes phi-uptime-glitch-a {
-  0%, 91%, 93%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
-  91.2% { opacity: .72; clip-path: inset(18% 0 62% 0); transform: translateX(-2px); }
-  91.6% { opacity: .55; clip-path: inset(66% 0 12% 0); transform: translateX(2px); }
-  92% { opacity: .7; clip-path: inset(42% 0 39% 0); transform: translateX(-1px); }
-}
-@keyframes phi-uptime-glitch-b {
-  0%, 91%, 93%, 100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
-  91.3% { opacity: .65; clip-path: inset(58% 0 24% 0); transform: translateX(2px); }
-  91.7% { opacity: .55; clip-path: inset(12% 0 70% 0); transform: translateX(-2px); }
-  92.2% { opacity: .7; clip-path: inset(76% 0 8% 0); transform: translateX(1px); }
-}
-@keyframes phi-uptime-text-flicker {
-  0%, 97%, 98%, 100% { opacity: 1; }
-  97.2% { opacity: .88; }
-  97.5% { opacity: 1; }
-  98.1% { opacity: .92; }
-}
-@keyframes phi-uptime-frame-flicker {
-  0%, 96%, 97%, 100% { opacity: .7; }
-  96.2% { opacity: .25; }
-  96.5% { opacity: .8; }
-}
-@media (max-width: 640px) {
-  .phi-about-uptime { gap: 14px; margin-top: 10px; padding: 15px 8px 20px; }
-  .phi-about-uptime .phi-visitor-counter__label { font-size: 8px; letter-spacing: .12em; }
-  .phi-about-uptime__display { padding: 8px 10px 9px; max-width: 100%; }
-  .phi-about-uptime__value { font-size: clamp(13px, 3.4vw, 19px) !important; letter-spacing: .025em; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .phi-about-uptime__display::after,
-  .phi-about-uptime__value,
-  .phi-about-uptime__value::before,
-  .phi-about-uptime__value::after { animation: none !important; }
 }
 .phi-collection-empty {
   min-height: 72px;
@@ -4494,4 +4403,244 @@ html.phi-access-cache-pending .phi-file-topbar.is-access-locked .phi-file-tab {
 html.phi-access-cache-pending .phi-file-topbar.is-access-locked::before {
   width: var(--analysis-progress, 0%) !important;
   box-shadow: inset -3px 0 rgba(226,241,246,.76) !important;
+}
+
+
+/* ============================================================
+   UPTIME CRT v3 — enlarged phosphor readout / scan beam / RGB sync glitch
+   ============================================================ */
+.phi-about-uptime {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 17px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 22px auto 0 !important;
+  padding: 22px 12px 18px !important;
+  border-top: 1px solid rgba(57,185,232,.16) !important;
+  text-align: center !important;
+}
+
+.phi-about-uptime > .phi-visitor-counter__label {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: rgba(126,166,178,.82) !important;
+  font: 700 10px/1.5 var(--phi-mono) !important;
+  letter-spacing: .17em !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+}
+
+.phi-about-uptime__display {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  width: min(820px, calc(100% - 12px)) !important;
+  min-height: 172px !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  padding: 20px 30px 17px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(66,190,219,.55) !important;
+  border-radius: 2px !important;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(17,89,107,.27) 0%, rgba(5,23,30,.24) 42%, transparent 75%),
+    repeating-linear-gradient(90deg, rgba(100,220,245,.025) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #07151b 0%, #03090d 48%, #06141a 100%) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(31,85,99,.16),
+    inset 0 0 28px rgba(38,179,213,.14),
+    inset 0 0 72px rgba(0,0,0,.88),
+    0 0 0 3px rgba(16,45,54,.55),
+    0 0 24px rgba(26,169,205,.12) !important;
+}
+
+/* Horizontal CRT phosphor lines plus a subtle vertical mask. */
+.phi-about-uptime__display::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.38) 2px 4px),
+    repeating-linear-gradient(to right, rgba(96,222,245,.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(135deg, rgba(170,240,255,.018) 0 1px, transparent 1px 5px) !important;
+  opacity: .78 !important;
+  mix-blend-mode: screen !important;
+}
+
+/* Moving scan beam. This should be visible even when the digits do not glitch. */
+.phi-about-uptime__display::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: -42% !important;
+  height: 34% !important;
+  pointer-events: none !important;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(48,190,224,.025) 18%,
+    rgba(75,222,255,.16) 48%,
+    rgba(116,236,255,.055) 66%,
+    transparent 100%) !important;
+  filter: blur(1px) !important;
+  opacity: .9 !important;
+  animation: phi-uptime-v3-scan 3.8s linear infinite !important;
+}
+
+.phi-about-uptime__screen-top,
+.phi-about-uptime__screen-bottom {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  color: rgba(104,177,194,.72) !important;
+  font: 700 9px/1.2 Consolas, "Courier New", var(--phi-mono) !important;
+  letter-spacing: .16em !important;
+  text-align: left !important;
+  text-shadow: 0 0 8px rgba(52,194,224,.3) !important;
+}
+
+.phi-about-uptime__screen-bottom {
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(69,170,192,.18) !important;
+  color: rgba(91,151,165,.56) !important;
+  font-size: 8px !important;
+}
+
+.phi-about-uptime__clock-state {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+.phi-about-uptime__clock-state i {
+  display: inline-block !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #74edc3 !important;
+  box-shadow: 0 0 5px #74edc3, 0 0 11px rgba(116,237,195,.72) !important;
+  animation: phi-uptime-v3-led 1.8s steps(2,end) infinite !important;
+}
+
+.phi-about-uptime__value {
+  position: relative !important;
+  z-index: 3 !important;
+  display: block !important;
+  align-self: center !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  color: #d8fbff !important;
+  font-family: Consolas, "Courier New", monospace !important;
+  font-size: clamp(30px, 4.2vw, 46px) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: .105em !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+  text-shadow:
+    0 0 1px rgba(230,255,255,.95),
+    0 0 5px rgba(120,238,255,.92),
+    0 0 13px rgba(53,204,238,.68),
+    0 0 28px rgba(34,166,207,.34) !important;
+  animation: phi-uptime-v3-phosphor 5.2s steps(1,end) infinite !important;
+}
+
+/* RGB-separated copies are driven by the same data-text value as the clock. */
+.phi-about-uptime__value::before,
+.phi-about-uptime__value::after {
+  content: attr(data-text) !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  white-space: nowrap !important;
+}
+
+.phi-about-uptime__value::before {
+  color: #ff627e !important;
+  text-shadow: -2px 0 rgba(255,65,103,.92) !important;
+  animation: phi-uptime-v3-rgb-red 4.6s steps(1,end) infinite !important;
+}
+
+.phi-about-uptime__value::after {
+  color: #59efff !important;
+  text-shadow: 2px 0 rgba(54,225,255,.92) !important;
+  animation: phi-uptime-v3-rgb-blue 4.6s steps(1,end) infinite !important;
+}
+
+@keyframes phi-uptime-v3-scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(470%); }
+}
+
+@keyframes phi-uptime-v3-rgb-red {
+  0%, 73%, 76%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+  73.2% { opacity: .82; clip-path: inset(12% 0 68% 0); transform: translateX(-4px); }
+  73.6% { opacity: .7; clip-path: inset(57% 0 24% 0); transform: translateX(3px); }
+  74% { opacity: .9; clip-path: inset(34% 0 47% 0); transform: translateX(-2px); }
+  74.4% { opacity: .55; clip-path: inset(78% 0 8% 0); transform: translateX(2px); }
+}
+
+@keyframes phi-uptime-v3-rgb-blue {
+  0%, 73%, 76%, 100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
+  73.3% { opacity: .82; clip-path: inset(48% 0 34% 0); transform: translateX(4px); }
+  73.7% { opacity: .72; clip-path: inset(8% 0 74% 0); transform: translateX(-3px); }
+  74.1% { opacity: .9; clip-path: inset(68% 0 12% 0); transform: translateX(2px); }
+  74.5% { opacity: .5; clip-path: inset(27% 0 55% 0); transform: translateX(-2px); }
+}
+
+@keyframes phi-uptime-v3-phosphor {
+  0%, 82%, 83%, 100% { opacity: 1; filter: none; transform: translateX(0); }
+  82.2% { opacity: .82; filter: brightness(1.5); transform: translateX(1px); }
+  82.5% { opacity: .96; filter: brightness(.88); transform: translateX(-1px); }
+  82.8% { opacity: 1; filter: none; transform: translateX(0); }
+}
+
+@keyframes phi-uptime-v3-led {
+  0%, 72%, 100% { opacity: 1; }
+  73%, 75% { opacity: .38; }
+}
+
+@media (max-width: 640px) {
+  .phi-about-uptime { gap: 13px !important; margin-top: 16px !important; padding: 17px 4px 12px !important; }
+  .phi-about-uptime > .phi-visitor-counter__label { font-size: 9px !important; letter-spacing: .12em !important; }
+  .phi-about-uptime__display { width: calc(100% - 4px) !important; min-height: 142px !important; padding: 15px 12px 13px !important; gap: 18px !important; }
+  .phi-about-uptime__value { font-size: clamp(21px, 6.1vw, 30px) !important; letter-spacing: .035em !important; }
+  .phi-about-uptime__screen-top { font-size: 7px !important; letter-spacing: .09em !important; }
+  .phi-about-uptime__screen-bottom { font-size: 7px !important; letter-spacing: .08em !important; }
+}
+
+@media (max-width: 370px) {
+  .phi-about-uptime__value { font-size: 19px !important; letter-spacing: .015em !important; }
+  .phi-about-uptime__screen-top,
+  .phi-about-uptime__screen-bottom { letter-spacing: .035em !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phi-about-uptime__display::after,
+  .phi-about-uptime__clock-state i,
+  .phi-about-uptime__value,
+  .phi-about-uptime__value::before,
+  .phi-about-uptime__value::after { animation: none !important; }
 }
