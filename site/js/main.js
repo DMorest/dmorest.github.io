@@ -12,7 +12,7 @@
       "category.foldersAvailable": function(n){ return n + " 个文件夹可用"; }, "collection.files": function(n){ return n + " 个文件"; },
       "archive.database": "MEMORY_DATABASE", "tag.database": "TAG_DATABASE", "tag.label": "TAG", "tag.information": "TAG_INFORMATION",
       "folder.content": "FOLDER_CONTENT", "folder.information": "FOLDER_INFORMATION", "folder.section": "CONTENT", "folder.completion": "Completion", "folder.back": "BACK", "collection.noFiles": "NO FILES CONNECTED.",
-      "about.terminal": "PHIGROS_TERMINAL", "about.systemProfile": "SYSTEM_PROFILE", "about.operatorProfile": "PHATASiA LOTUS LAND // LIMBO PROFILE", "about.terminalLabel": "TERMINAL", "about.statusOnline": "STATUS // ONLINE", "about.supervisor": "SUPERVISOR", "about.channelOpen": "CHANNEL // OPEN", "about.contact": "CONTACT", "about.mailAvailable": "MAIL // AVAILABLE",
+      "about.terminal": "PHIGROS_TERMINAL", "about.systemProfile": "SYSTEM_PROFILE", "about.operatorProfile": "PHATASiA LOTUS LAND // LIMBO PROFILE", "about.terminalLabel": "TERMINAL", "about.statusOnline": "STATUS // ONLINE", "about.supervisor": "SUPERVISOR", "about.channelOpen": "CHANNEL // OPEN", "about.contact": "CONTACT", "about.mailAvailable": "MAIL // AVAILABLE", "about.uptime": "稳定运行时间", "about.uptimeSince": "起始时间",
       "post.date": "DATE", "post.supervisor": "SUPERVISOR", "post.category": "CATEGORY",
     },
     "ja": {
@@ -22,7 +22,7 @@
       "category.foldersAvailable": function(n){ return n + " フォルダ利用可能"; }, "collection.files": function(n){ return n + " FILES"; },
       "archive.database": "MEMORY_DATABASE", "tag.database": "TAG_DATABASE", "tag.label": "TAG", "tag.information": "TAG_INFORMATION",
       "folder.content": "FOLDER_CONTENT", "folder.information": "FOLDER_INFORMATION", "folder.section": "CONTENT", "folder.completion": "Completion", "folder.back": "BACK", "collection.noFiles": "NO FILES CONNECTED.",
-      "about.terminal": "PHIGROS_TERMINAL", "about.systemProfile": "SYSTEM_PROFILE", "about.operatorProfile": "PHATASiA LOTUS LAND // LIMBO PROFILE", "about.terminalLabel": "TERMINAL", "about.statusOnline": "STATUS // ONLINE", "about.supervisor": "SUPERVISOR", "about.channelOpen": "CHANNEL // OPEN", "about.contact": "CONTACT", "about.mailAvailable": "MAIL // AVAILABLE",
+      "about.terminal": "PHIGROS_TERMINAL", "about.systemProfile": "SYSTEM_PROFILE", "about.operatorProfile": "PHATASiA LOTUS LAND // LIMBO PROFILE", "about.terminalLabel": "TERMINAL", "about.statusOnline": "STATUS // ONLINE", "about.supervisor": "SUPERVISOR", "about.channelOpen": "CHANNEL // OPEN", "about.contact": "CONTACT", "about.mailAvailable": "MAIL // AVAILABLE", "about.uptime": "安定稼働時間", "about.uptimeSince": "稼働開始",
       "post.date": "DATE", "post.supervisor": "SUPERVISOR", "post.category": "CATEGORY",
     },
     "en": {
@@ -32,7 +32,7 @@
       "category.foldersAvailable": function(n){ return n + " FOLDERS AVAILABLE"; }, "collection.files": function(n){ return n + " FILES"; },
       "archive.database": "MEMORY_DATABASE", "tag.database": "TAG_DATABASE", "tag.label": "TAG", "tag.information": "TAG_INFORMATION",
       "folder.content": "FOLDER_CONTENT", "folder.information": "FOLDER_INFORMATION", "folder.section": "CONTENT", "folder.completion": "Completion", "folder.back": "BACK", "collection.noFiles": "NO FILES CONNECTED.",
-      "about.terminal": "PHIGROS_TERMINAL", "about.systemProfile": "SYSTEM_PROFILE", "about.operatorProfile": "PHATASiA LOTUS LAND // LIMBO PROFILE", "about.terminalLabel": "TERMINAL", "about.statusOnline": "STATUS // ONLINE", "about.supervisor": "SUPERVISOR", "about.channelOpen": "CHANNEL // OPEN", "about.contact": "CONTACT", "about.mailAvailable": "MAIL // AVAILABLE",
+      "about.terminal": "PHIGROS_TERMINAL", "about.systemProfile": "SYSTEM_PROFILE", "about.operatorProfile": "PHATASiA LOTUS LAND // LIMBO PROFILE", "about.terminalLabel": "TERMINAL", "about.statusOnline": "STATUS // ONLINE", "about.supervisor": "SUPERVISOR", "about.channelOpen": "CHANNEL // OPEN", "about.contact": "CONTACT", "about.mailAvailable": "MAIL // AVAILABLE", "about.uptime": "STABLE UPTIME", "about.uptimeSince": "SINCE",
       "post.date": "DATE", "post.supervisor": "SUPERVISOR", "post.category": "CATEGORY",
     }
   };
@@ -175,6 +175,30 @@
 
     window.addEventListener("blur", resetCollectionGyro);
     window.addEventListener("resize", resetCollectionGyro);
+  }
+
+  // Live About-page uptime counter. The epoch is supplied by the theme config.
+  var uptimeReadouts = document.querySelectorAll("[data-phi-uptime]");
+  if (uptimeReadouts.length) {
+    var padUptime = function (value) { return String(value).padStart(2, "0"); };
+    var updateUptime = function () {
+      var now = Date.now();
+      uptimeReadouts.forEach(function (el) {
+        var since = Number(el.getAttribute("data-since"));
+        if (!Number.isFinite(since) || since > now) {
+          el.textContent = "—";
+          return;
+        }
+        var totalSeconds = Math.floor((now - since) / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+        el.textContent = days + "D " + padUptime(hours) + ":" + padUptime(minutes) + ":" + padUptime(seconds);
+      });
+    };
+    updateUptime();
+    window.setInterval(updateUptime, 1000);
   }
 
   // Give elements marked as a system readout a live UTC timestamp.

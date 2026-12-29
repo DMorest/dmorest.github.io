@@ -3328,6 +3328,13 @@ body.is-post-page .phi-main { position: relative; z-index: 2; }
   font: 8px/1 var(--phi-mono);
   letter-spacing: .1em;
 }
+.phi-about-uptime__value {
+  white-space: nowrap;
+  overflow-wrap: normal !important;
+  font-size: 13px !important;
+  letter-spacing: .025em;
+  font-variant-numeric: tabular-nums;
+}
 .phi-collection-empty {
   min-height: 72px;
   display: grid;
