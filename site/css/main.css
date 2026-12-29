@@ -3328,11 +3328,32 @@ body.is-post-page .phi-main { position: relative; z-index: 2; }
   font: 8px/1 var(--phi-mono);
   letter-spacing: .1em;
 }
+.phi-about-uptime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 14px auto 0;
+  padding: 10px 12px 2px;
+  text-align: center;
+}
+.phi-about-uptime__label {
+  display: block;
+  color: rgba(126,166,178,.72);
+  font: 600 9px/1.5 var(--phi-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
 .phi-about-uptime__value {
+  display: block;
+  color: #e2ebed;
   white-space: nowrap;
   overflow-wrap: normal !important;
-  font-size: 13px !important;
-  letter-spacing: .025em;
+  font: 500 13px/1.2 var(--phi-mono) !important;
+  letter-spacing: .035em;
   font-variant-numeric: tabular-nums;
 }
 .phi-collection-empty {
