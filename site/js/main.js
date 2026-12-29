@@ -194,7 +194,9 @@
         var hours = Math.floor((totalSeconds % 86400) / 3600);
         var minutes = Math.floor((totalSeconds % 3600) / 60);
         var seconds = totalSeconds % 60;
-        el.textContent = days + "D " + padUptime(hours) + ":" + padUptime(minutes) + ":" + padUptime(seconds);
+        var readout = days + "D " + padUptime(hours) + ":" + padUptime(minutes) + ":" + padUptime(seconds);
+        el.textContent = readout;
+        el.setAttribute("data-text", readout);
       });
     };
     updateUptime();

@@ -3328,33 +3328,124 @@ body.is-post-page .phi-main { position: relative; z-index: 2; }
   font: 8px/1 var(--phi-mono);
   letter-spacing: .1em;
 }
+/* About / STABLE UPTIME — match the TOTAL ACCESS counter heading. */
 .phi-about-uptime {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 17px;
   width: 100%;
   box-sizing: border-box;
-  margin: 14px auto 0;
-  padding: 10px 12px 2px;
+  margin: 12px auto 0;
+  padding: 18px 12px 24px;
+  border-top: 1px solid rgba(57,185,232,.16);
   text-align: center;
+  overflow: hidden;
 }
-.phi-about-uptime__label {
+.phi-about-uptime .phi-visitor-counter__label {
   display: block;
   color: rgba(126,166,178,.72);
   font: 600 9px/1.5 var(--phi-mono);
   letter-spacing: .16em;
   text-transform: uppercase;
 }
+.phi-about-uptime__display {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 9px 18px 11px;
+  border: 1px solid rgba(57,185,232,.20);
+  background:
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0, rgba(255,255,255,.025) 1px, transparent 1px, transparent 4px),
+    linear-gradient(180deg, rgba(10,24,29,.88), rgba(3,8,10,.96));
+  box-shadow: inset 0 0 22px rgba(28,139,176,.07), 0 0 18px rgba(20,139,180,.045);
+}
+.phi-about-uptime__display::before,
+.phi-about-uptime__display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.phi-about-uptime__display::before {
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0,0,0,.19) 3px 4px);
+  opacity: .5;
+}
+.phi-about-uptime__display::after {
+  inset: -1px;
+  border: 1px solid rgba(73,203,238,.12);
+  opacity: .7;
+  animation: phi-uptime-frame-flicker 5.5s steps(1,end) infinite;
+}
 .phi-about-uptime__value {
+  position: relative;
   display: block;
-  color: #e2ebed;
+  color: #c9f5ff;
   white-space: nowrap;
   overflow-wrap: normal !important;
-  font: 500 13px/1.2 var(--phi-mono) !important;
-  letter-spacing: .035em;
+  font: 500 clamp(17px, 2.2vw, 25px)/1.25 Consolas, "Courier New", var(--phi-mono) !important;
+  letter-spacing: .075em;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 5px rgba(83,218,255,.62), 0 0 15px rgba(42,169,216,.25);
+  animation: phi-uptime-text-flicker 7s linear infinite;
+}
+.phi-about-uptime__value::before,
+.phi-about-uptime__value::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.phi-about-uptime__value::before {
+  color: #ff6b8a;
+  text-shadow: 2px 0 rgba(255,70,110,.7);
+  animation: phi-uptime-glitch-a 6.8s steps(1,end) infinite;
+}
+.phi-about-uptime__value::after {
+  color: #54eaff;
+  text-shadow: -2px 0 rgba(50,220,255,.75);
+  animation: phi-uptime-glitch-b 6.8s steps(1,end) infinite;
+}
+@keyframes phi-uptime-glitch-a {
+  0%, 91%, 93%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+  91.2% { opacity: .72; clip-path: inset(18% 0 62% 0); transform: translateX(-2px); }
+  91.6% { opacity: .55; clip-path: inset(66% 0 12% 0); transform: translateX(2px); }
+  92% { opacity: .7; clip-path: inset(42% 0 39% 0); transform: translateX(-1px); }
+}
+@keyframes phi-uptime-glitch-b {
+  0%, 91%, 93%, 100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
+  91.3% { opacity: .65; clip-path: inset(58% 0 24% 0); transform: translateX(2px); }
+  91.7% { opacity: .55; clip-path: inset(12% 0 70% 0); transform: translateX(-2px); }
+  92.2% { opacity: .7; clip-path: inset(76% 0 8% 0); transform: translateX(1px); }
+}
+@keyframes phi-uptime-text-flicker {
+  0%, 97%, 98%, 100% { opacity: 1; }
+  97.2% { opacity: .88; }
+  97.5% { opacity: 1; }
+  98.1% { opacity: .92; }
+}
+@keyframes phi-uptime-frame-flicker {
+  0%, 96%, 97%, 100% { opacity: .7; }
+  96.2% { opacity: .25; }
+  96.5% { opacity: .8; }
+}
+@media (max-width: 640px) {
+  .phi-about-uptime { gap: 14px; margin-top: 10px; padding: 15px 8px 20px; }
+  .phi-about-uptime .phi-visitor-counter__label { font-size: 8px; letter-spacing: .12em; }
+  .phi-about-uptime__display { padding: 8px 10px 9px; max-width: 100%; }
+  .phi-about-uptime__value { font-size: clamp(13px, 3.4vw, 19px) !important; letter-spacing: .025em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phi-about-uptime__display::after,
+  .phi-about-uptime__value,
+  .phi-about-uptime__value::before,
+  .phi-about-uptime__value::after { animation: none !important; }
 }
 .phi-collection-empty {
   min-height: 72px;
