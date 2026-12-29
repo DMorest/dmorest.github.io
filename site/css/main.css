@@ -4644,3 +4644,196 @@ html.phi-access-cache-pending .phi-file-topbar.is-access-locked::before {
   .phi-about-uptime__value::before,
   .phi-about-uptime__value::after { animation: none !important; }
 }
+
+
+/* ============================================================
+   UPTIME CRT v4 — phosphor scanlines printed directly into glyphs
+   The readout has no surrounding panel, border, or corner metadata.
+   ============================================================ */
+.phi-about-uptime {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 19px !important;
+  width: 100% !important;
+  margin: 22px auto 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+/* Reuse the exact visitor-counter heading language and visual scale. */
+.phi-about-uptime > .phi-visitor-counter__label {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+.phi-about-uptime__display {
+  position: relative !important;
+  display: block !important;
+  width: auto !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 4px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  isolation: isolate !important;
+}
+
+/*
+ * The scanline and phosphor subpixel pattern are clipped by the character
+ * mask itself. This makes the CRT texture part of the digits, not a panel
+ * laid behind or over the whole readout area.
+ */
+.phi-about-uptime__value {
+  position: relative !important;
+  z-index: 1 !important;
+  display: inline-block !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 .045em !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  font-family: Consolas, "Courier New", monospace !important;
+  font-size: clamp(38px, 5.1vw, 58px) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: .075em !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0 2px,
+      rgba(0, 9, 14, .92) 2px 3px,
+      rgba(166, 246, 255, .18) 3px 3.5px,
+      rgba(0, 0, 0, 0) 3.5px 5px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(87, 235, 255, .22) 0 1px,
+      rgba(0, 0, 0, 0) 1px 3px
+    ),
+    linear-gradient(180deg, #f0ffff 0%, #b8f5ff 42%, #6dd2eb 100%) !important;
+  background-size: 100% 5px, 3px 100%, 100% 100% !important;
+  background-repeat: repeat, repeat, no-repeat !important;
+  background-position: 0 0, 0 0, 0 0 !important;
+  background-blend-mode: multiply, screen, normal !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  filter:
+    drop-shadow(0 0 1px rgba(225, 253, 255, .95))
+    drop-shadow(0 0 5px rgba(116, 235, 255, .92))
+    drop-shadow(0 0 14px rgba(53, 204, 238, .66))
+    drop-shadow(0 0 28px rgba(34, 166, 207, .32)) !important;
+  animation: phi-uptime-v4-phosphor 6.4s steps(1, end) infinite !important;
+}
+
+/* Brief RGB tearing is confined to slices of the glyph contours. */
+.phi-about-uptime__value::before,
+.phi-about-uptime__value::after {
+  content: attr(data-text) !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  padding: 0 .045em !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+.phi-about-uptime__value::before {
+  color: rgba(255, 75, 110, .96) !important;
+  -webkit-text-fill-color: rgba(255, 75, 110, .96) !important;
+  clip-path: inset(0 0 100% 0) !important;
+  animation: phi-uptime-v4-rgb-red 7.2s steps(1, end) infinite !important;
+}
+
+.phi-about-uptime__value::after {
+  color: rgba(70, 238, 255, .98) !important;
+  -webkit-text-fill-color: rgba(70, 238, 255, .98) !important;
+  clip-path: inset(100% 0 0 0) !important;
+  animation: phi-uptime-v4-rgb-cyan 7.2s steps(1, end) infinite !important;
+}
+
+@keyframes phi-uptime-v4-phosphor {
+  0%, 71%, 72%, 100% {
+    background-position: 0 0, 0 0, 0 0;
+    filter: drop-shadow(0 0 1px rgba(225,253,255,.95)) drop-shadow(0 0 5px rgba(116,235,255,.92)) drop-shadow(0 0 14px rgba(53,204,238,.66)) drop-shadow(0 0 28px rgba(34,166,207,.32));
+    transform: translateX(0);
+  }
+  71.2% {
+    background-position: 0 1px, 1px 0, 0 0;
+    filter: brightness(1.5) drop-shadow(0 0 8px rgba(116,235,255,1));
+    transform: translateX(1px);
+  }
+  71.45% {
+    background-position: 0 3px, 2px 0, 0 0;
+    filter: brightness(.82) drop-shadow(0 0 3px rgba(116,235,255,.75));
+    transform: translateX(-1px);
+  }
+  71.7% {
+    background-position: 0 0, 0 0, 0 0;
+    filter: drop-shadow(0 0 1px rgba(225,253,255,.95)) drop-shadow(0 0 5px rgba(116,235,255,.92)) drop-shadow(0 0 14px rgba(53,204,238,.66));
+    transform: translateX(0);
+  }
+}
+
+@keyframes phi-uptime-v4-rgb-red {
+  0%, 70.8%, 73.2%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+  71% { opacity: .78; clip-path: inset(12% 0 72% 0); transform: translateX(-4px); }
+  71.3% { opacity: .82; clip-path: inset(52% 0 31% 0); transform: translateX(3px); }
+  71.6% { opacity: .65; clip-path: inset(78% 0 9% 0); transform: translateX(-2px); }
+}
+
+@keyframes phi-uptime-v4-rgb-cyan {
+  0%, 70.8%, 73.2%, 100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
+  71.05% { opacity: .82; clip-path: inset(37% 0 48% 0); transform: translateX(4px); }
+  71.35% { opacity: .78; clip-path: inset(5% 0 78% 0); transform: translateX(-3px); }
+  71.65% { opacity: .62; clip-path: inset(66% 0 19% 0); transform: translateX(2px); }
+}
+
+@media (max-width: 640px) {
+  .phi-about-uptime {
+    gap: 15px !important;
+    margin-top: 18px !important;
+    padding: 0 2px !important;
+  }
+  .phi-about-uptime__value {
+    font-size: clamp(25px, 7vw, 38px) !important;
+    letter-spacing: .025em !important;
+  }
+}
+
+@media (max-width: 370px) {
+  .phi-about-uptime__value {
+    font-size: 22px !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phi-about-uptime__value,
+  .phi-about-uptime__value::before,
+  .phi-about-uptime__value::after {
+    animation: none !important;
+  }
+}
